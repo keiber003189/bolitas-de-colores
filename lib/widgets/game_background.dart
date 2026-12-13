@@ -1,19 +1,14 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../config/game_config.dart';
 
-/// Fondo decorativo infantil de Bolitas de Colores.
+/// Fondo infantil de Bolitas de Colores.
 ///
-/// Este fondo está pensado para niños pequeños:
-/// - colores suaves y alegres
-/// - nubes grandes
-/// - arcoíris
-/// - sol sonriente
-/// - estrellitas y burbujas decorativas
-///
-/// No usa imágenes externas ni internet.
+/// Todos los dibujos se generan mediante código.
+/// No utiliza imágenes externas ni necesita internet.
 class GameBackground extends StatelessWidget {
-  /// Contenido que se dibuja encima del fondo.
   final Widget child;
 
   const GameBackground({
@@ -37,6 +32,7 @@ class GameBackground extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
+          // Las decoraciones no bloquean los controles.
           const Positioned.fill(
             child: IgnorePointer(
               child: ExcludeSemantics(
@@ -48,6 +44,8 @@ class GameBackground extends StatelessWidget {
               ),
             ),
           ),
+
+          // Contenido principal del juego.
           child,
         ],
       ),
@@ -55,240 +53,219 @@ class GameBackground extends StatelessWidget {
   }
 }
 
-/// Pintor del fondo infantil.
+/// Dibuja un pequeño mundo de fantasía para niños.
 class _ToddlerBackgroundPainter extends CustomPainter {
   const _ToddlerBackgroundPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double width = size.width;
-    final double height = size.height;
+    final double w = size.width;
+    final double h = size.height;
+
+    // Tamaño adaptable para celulares y tabletas.
+    final double unit = math.min(w, h) / 360;
 
     // ========================================================
-    // DECORACIONES LEJANAS
+    // ARCOÍRIS Y SOL
     // ========================================================
 
     _drawRainbow(
       canvas,
-      Rect.fromCenter(
-        center: Offset(width * 0.18, height * 0.17),
-        width: width * 0.34,
-        height: height * 0.22,
-      ),
+      Offset(w * 0.23, h * 0.24),
+      105 * unit,
     );
 
     _drawSun(
       canvas,
-      Offset(width * 0.83, height * 0.12),
-      width * 0.08,
+      Offset(w * 0.83, h * 0.11),
+      33 * unit,
     );
 
     // ========================================================
-    // NUBES
+    // NUBES ESPONJOSAS
     // ========================================================
 
     _drawCloud(
       canvas,
-      Offset(width * 0.20, height * 0.08),
-      width * 0.24,
+      Offset(w * 0.11, h * 0.08),
+      90 * unit,
+    );
+
+    _drawCloud(
+      canvas,
+      Offset(w * 0.42, h * 0.24),
+      80 * unit,
+    );
+
+    _drawCloud(
+      canvas,
+      Offset(w * 0.94, h * 0.32),
+      90 * unit,
+    );
+
+    _drawCloud(
+      canvas,
+      Offset(w * 0.05, h * 0.53),
+      65 * unit,
+    );
+
+    _drawCloud(
+      canvas,
+      Offset(w * 0.95, h * 0.65),
+      75 * unit,
+    );
+
+    // ========================================================
+    // ESTRELLITAS
+    // ========================================================
+
+    const Color starColor = Color(0xFFFFF0A0);
+
+    _drawStar(
+      canvas,
+      Offset(w * 0.42, h * 0.06),
+      10 * unit,
+      starColor,
+    );
+
+    _drawStar(
+      canvas,
+      Offset(w * 0.61, h * 0.13),
+      8 * unit,
+      Colors.white,
+    );
+
+    _drawStar(
+      canvas,
+      Offset(w * 0.07, h * 0.34),
+      9 * unit,
+      starColor,
+    );
+
+    _drawStar(
+      canvas,
+      Offset(w * 0.93, h * 0.45),
+      10 * unit,
+      starColor,
+    );
+
+    _drawStar(
+      canvas,
+      Offset(w * 0.10, h * 0.71),
+      8 * unit,
+      Colors.white,
+    );
+
+    _drawStar(
+      canvas,
+      Offset(w * 0.86, h * 0.76),
+      9 * unit,
+      starColor,
+    );
+
+    // ========================================================
+    // BURBUJAS BRILLANTES
+    // ========================================================
+
+    _drawBubble(
+      canvas,
+      Offset(w * 0.30, h * 0.10),
+      7 * unit,
+    );
+
+    _drawBubble(
+      canvas,
+      Offset(w * 0.69, h * 0.29),
+      6 * unit,
+    );
+
+    _drawBubble(
+      canvas,
+      Offset(w * 0.08, h * 0.43),
+      8 * unit,
+    );
+
+    _drawBubble(
+      canvas,
+      Offset(w * 0.90, h * 0.55),
+      7 * unit,
+    );
+
+    // ========================================================
+    // COLINAS DE COLORES
+    // ========================================================
+
+    _drawHill(
+      canvas,
+      size,
+      0.87,
+      const Color(0xFFB8EBBC),
+    );
+
+    _drawHill(
+      canvas,
+      size,
       0.92,
-    );
-
-    _drawCloud(
-      canvas,
-      Offset(width * 0.63, height * 0.21),
-      width * 0.17,
-      0.88,
-    );
-
-    _drawCloud(
-      canvas,
-      Offset(width * 0.85, height * 0.28),
-      width * 0.20,
-      0.84,
-    );
-
-    _drawCloud(
-      canvas,
-      Offset(width * 0.10, height * 0.52),
-      width * 0.18,
-      0.75,
-    );
-
-    _drawCloud(
-      canvas,
-      Offset(width * 0.92, height * 0.66),
-      width * 0.22,
-      0.78,
-    );
-
-    // ========================================================
-    // ESTRELLITAS DECORATIVAS
-    // ========================================================
-
-    _drawStar(
-      canvas,
-      Offset(width * 0.47, height * 0.07),
-      10,
-      const Color(0xFFFFFFFF),
-      0.95,
-    );
-
-    _drawStar(
-      canvas,
-      Offset(width * 0.58, height * 0.11),
-      7,
-      const Color(0xFFFFF2A6),
-      0.95,
-    );
-
-    _drawStar(
-      canvas,
-      Offset(width * 0.74, height * 0.05),
-      8,
-      const Color(0xFFFFFFFF),
-      0.90,
-    );
-
-    _drawStar(
-      canvas,
-      Offset(width * 0.08, height * 0.26),
-      9,
-      const Color(0xFFFFF2A6),
-      0.85,
-    );
-
-    _drawStar(
-      canvas,
-      Offset(width * 0.91, height * 0.39),
-      9,
-      const Color(0xFFFFFFFF),
-      0.90,
-    );
-
-    _drawStar(
-      canvas,
-      Offset(width * 0.12, height * 0.72),
-      7,
-      const Color(0xFFFFF2A6),
-      0.80,
-    );
-
-    _drawStar(
-      canvas,
-      Offset(width * 0.88, height * 0.85),
-      8,
-      const Color(0xFFFFFFFF),
-      0.85,
-    );
-
-    // ========================================================
-    // BURBUJAS Y CONFETI SUAVE
-    // ========================================================
-
-    _drawBubble(
-      canvas,
-      Offset(width * 0.31, height * 0.16),
-      7,
-      const Color(0x66FFFFFF),
-    );
-
-    _drawBubble(
-      canvas,
-      Offset(width * 0.68, height * 0.31),
-      6,
-      const Color(0x55FFFFFF),
-    );
-
-    _drawBubble(
-      canvas,
-      Offset(width * 0.16, height * 0.62),
-      8,
-      const Color(0x44FFFFFF),
-    );
-
-    _drawBubble(
-      canvas,
-      Offset(width * 0.81, height * 0.58),
-      7,
-      const Color(0x55FFFFFF),
-    );
-
-    _drawBubble(
-      canvas,
-      Offset(width * 0.26, height * 0.88),
-      8,
-      const Color(0x44FFFFFF),
-    );
-
-    _drawBubble(
-      canvas,
-      Offset(width * 0.72, height * 0.92),
-      6,
-      const Color(0x55FFFFFF),
-    );
-
-    _drawConfettiDot(
-      canvas,
-      Offset(width * 0.36, height * 0.24),
-      const Color(0x66FF8FB1),
-      4,
-    );
-
-    _drawConfettiDot(
-      canvas,
-      Offset(width * 0.79, height * 0.20),
-      const Color(0x66FFD93D),
-      4,
-    );
-
-    _drawConfettiDot(
-      canvas,
-      Offset(width * 0.23, height * 0.40),
-      const Color(0x663D8BFF),
-      4,
-    );
-
-    _drawConfettiDot(
-      canvas,
-      Offset(width * 0.90, height * 0.53),
-      const Color(0x662ECC71),
-      4,
-    );
-
-    _drawConfettiDot(
-      canvas,
-      Offset(width * 0.18, height * 0.80),
-      const Color(0x66A55EEA),
-      4,
-    );
-
-    // ========================================================
-    // COLINAS SUAVES EN LA PARTE BAJA
-    // ========================================================
-
-    _drawHill(
-      canvas,
-      size,
-      baseYFactor: 0.87,
-      heightFactor: 0.11,
-      color: const Color(0x88CFF5D6),
+      const Color(0xFF91DDB6),
     );
 
     _drawHill(
       canvas,
       size,
-      baseYFactor: 0.91,
-      heightFactor: 0.10,
-      color: const Color(0x88FFF0AE),
+      0.97,
+      const Color(0xFFAFE6AB),
     );
 
-    _drawHill(
+    // ========================================================
+    // MARIPOSAS
+    // ========================================================
+
+    _drawButterfly(
       canvas,
-      size,
-      baseYFactor: 0.95,
-      heightFactor: 0.09,
-      color: const Color(0x88FFD1E8),
+      Offset(w * 0.12, h * 0.80),
+      0.9 * unit,
+      const Color(0xFFFF91B9),
+      -0.3,
+    );
+
+    _drawButterfly(
+      canvas,
+      Offset(w * 0.87, h * 0.83),
+      1.1 * unit,
+      const Color(0xFFB69AFB),
+      0.3,
+    );
+
+    // ========================================================
+    // FLORES
+    // ========================================================
+
+    _drawFlower(
+      canvas,
+      Offset(w * 0.08, h * 0.91),
+      12 * unit,
+      const Color(0xFFFF8DB5),
+    );
+
+    _drawFlower(
+      canvas,
+      Offset(w * 0.24, h * 0.95),
+      10 * unit,
+      const Color(0xFFFFCE55),
+    );
+
+    _drawFlower(
+      canvas,
+      Offset(w * 0.76, h * 0.91),
+      11 * unit,
+      const Color(0xFFBA93EF),
+    );
+
+    _drawFlower(
+      canvas,
+      Offset(w * 0.92, h * 0.95),
+      13 * unit,
+      const Color(0xFFFF8F9E),
     );
   }
 
@@ -296,37 +273,40 @@ class _ToddlerBackgroundPainter extends CustomPainter {
   // ARCOÍRIS
   // ==========================================================
 
-  void _drawRainbow(Canvas canvas, Rect rect) {
-    final List<Color> colors = <Color>[
-      const Color(0xFFFF6B6B),
-      const Color(0xFFFFB84D),
-      const Color(0xFFFFE066),
-      const Color(0xFF6BD98B),
-      const Color(0xFF6BA8FF),
-      const Color(0xFFB07BFF),
+  void _drawRainbow(
+    Canvas canvas,
+    Offset center,
+    double radius,
+  ) {
+    const List<Color> colors = <Color>[
+      Color(0xFFFF7993),
+      Color(0xFFFFB65C),
+      Color(0xFFFFE67A),
+      Color(0xFF80DDA2),
+      Color(0xFF77BCFF),
+      Color(0xFFB69AFB),
     ];
 
-    double stroke = rect.width * 0.055;
+    final double strokeWidth = radius * 0.095;
 
     for (int i = 0; i < colors.length; i++) {
+      final double currentRadius =
+          radius - i * strokeWidth;
+
       final Paint paint = Paint()
-        ..color = colors[i].withAlpha(210)
+        ..color = colors[i]
         ..style = PaintingStyle.stroke
-        ..strokeWidth = stroke
+        ..strokeWidth = strokeWidth + 0.5
         ..strokeCap = StrokeCap.round
         ..isAntiAlias = true;
 
-      final Rect arcRect = Rect.fromLTWH(
-        rect.left + i * stroke * 0.55,
-        rect.top + i * stroke * 0.55,
-        rect.width - i * stroke * 1.10,
-        rect.height - i * stroke * 1.10,
-      );
-
       canvas.drawArc(
-        arcRect,
-        3.25,
-        2.95,
+        Rect.fromCircle(
+          center: center,
+          radius: currentRadius,
+        ),
+        math.pi,
+        math.pi,
         false,
         paint,
       );
@@ -342,164 +322,158 @@ class _ToddlerBackgroundPainter extends CustomPainter {
     Offset center,
     double radius,
   ) {
+    // Rayos redondeados del sol.
     final Paint rayPaint = Paint()
-      ..color = const Color(0xFFFFD95C).withAlpha(180)
-      ..strokeWidth = radius * 0.20
+      ..color = const Color(0xFFFFD75D)
+      ..strokeWidth = radius * 0.17
       ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke
       ..isAntiAlias = true;
 
-    // Rayos.
     for (int i = 0; i < 12; i++) {
-      final double angle = (i * 30) * 3.1415926535 / 180.0;
+      final double angle = i * math.pi / 6;
+
       final Offset start = Offset(
-        center.dx + (radius * 1.25) * _cos(angle),
-        center.dy + (radius * 1.25) * _sin(angle),
+        center.dx + radius * 1.19 * math.cos(angle),
+        center.dy + radius * 1.19 * math.sin(angle),
       );
+
       final Offset end = Offset(
-        center.dx + (radius * 1.75) * _cos(angle),
-        center.dy + (radius * 1.75) * _sin(angle),
+        center.dx + radius * 1.49 * math.cos(angle),
+        center.dy + radius * 1.49 * math.sin(angle),
       );
 
       canvas.drawLine(start, end, rayPaint);
     }
 
+    // Cuerpo del sol con degradado.
     final Paint sunPaint = Paint()
-      ..shader = RadialGradient(
+      ..shader = const RadialGradient(
+        center: Alignment(-0.4, -0.5),
         colors: <Color>[
-          const Color(0xFFFFF3A9),
-          const Color(0xFFFFD84D),
+          Color(0xFFFFF5BC),
+          Color(0xFFFFD13D),
         ],
       ).createShader(
         Rect.fromCircle(
           center: center,
           radius: radius,
         ),
-      )
-      ..isAntiAlias = true;
+      );
 
     canvas.drawCircle(center, radius, sunPaint);
 
-    final Paint blushPaint = Paint()
-      ..color = const Color(0x44FF8FA5)
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true;
-
     // Ojos.
-    final Paint facePaint = Paint()
-      ..color = const Color(0xFF7A5B00)
-      ..strokeWidth = radius * 0.10
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke
-      ..isAntiAlias = true;
+    final Paint eyePaint = Paint()
+      ..color = const Color(0xFF845932);
 
-    final Offset leftEye = Offset(
-      center.dx - radius * 0.28,
-      center.dy - radius * 0.08,
-    );
+    for (final int side in <int>[-1, 1]) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(
+            center.dx + side * radius * 0.32,
+            center.dy - radius * 0.15,
+          ),
+          width: radius * 0.17,
+          height: radius * 0.26,
+        ),
+        eyePaint,
+      );
+    }
 
-    final Offset rightEye = Offset(
-      center.dx + radius * 0.28,
-      center.dy - radius * 0.08,
-    );
+    // Mejillas rosadas.
+    final Paint blushPaint = Paint()
+      ..color = const Color(0x99FF9D9D);
 
-    canvas.drawCircle(leftEye, radius * 0.06, Paint()..color = const Color(0xFF7A5B00));
-    canvas.drawCircle(rightEye, radius * 0.06, Paint()..color = const Color(0xFF7A5B00));
-
-    // Mejillas.
-    canvas.drawCircle(
-      Offset(center.dx - radius * 0.40, center.dy + radius * 0.18),
-      radius * 0.11,
-      blushPaint,
-    );
-
-    canvas.drawCircle(
-      Offset(center.dx + radius * 0.40, center.dy + radius * 0.18),
-      radius * 0.11,
-      blushPaint,
-    );
+    for (final int side in <int>[-1, 1]) {
+      canvas.drawCircle(
+        Offset(
+          center.dx + side * radius * 0.48,
+          center.dy + radius * 0.19,
+        ),
+        radius * 0.15,
+        blushPaint,
+      );
+    }
 
     // Sonrisa.
+    final Paint smilePaint = Paint()
+      ..color = const Color(0xFF845932)
+      ..strokeWidth = radius * 0.08
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+
     final Path smile = Path()
-      ..moveTo(center.dx - radius * 0.28, center.dy + radius * 0.10)
+      ..moveTo(
+        center.dx - radius * 0.28,
+        center.dy + radius * 0.16,
+      )
       ..quadraticBezierTo(
         center.dx,
-        center.dy + radius * 0.42,
+        center.dy + radius * 0.55,
         center.dx + radius * 0.28,
-        center.dy + radius * 0.10,
+        center.dy + radius * 0.16,
       );
 
-    canvas.drawPath(smile, facePaint);
+    canvas.drawPath(smile, smilePaint);
   }
 
   // ==========================================================
-  // NUBES
+  // NUBES ESPONJOSAS
   // ==========================================================
 
   void _drawCloud(
     Canvas canvas,
     Offset center,
-    double cloudWidth,
-    double opacity,
+    double width,
   ) {
     final Paint paint = Paint()
-      ..color = Colors.white.withAlpha((opacity * 255).round())
-      ..style = PaintingStyle.fill
+      ..color = const Color(0xEEFFFFFF)
       ..isAntiAlias = true;
-
-    final double x = center.dx;
-    final double y = center.dy;
 
     Path cloud = Path()
       ..addOval(
         Rect.fromCenter(
           center: center,
-          width: cloudWidth,
-          height: cloudWidth * 0.34,
+          width: width,
+          height: width * 0.36,
         ),
       );
 
-    final Path leftCircle = Path()
-      ..addOval(
-        Rect.fromCircle(
-          center: Offset(
-            x - cloudWidth * 0.23,
-            y - cloudWidth * 0.09,
+    final List<Offset> offsets = <Offset>[
+      Offset(-width * 0.23, -width * 0.12),
+      Offset(width * 0.02, -width * 0.18),
+      Offset(width * 0.26, -width * 0.08),
+    ];
+
+    final List<double> radii = <double>[
+      width * 0.20,
+      width * 0.25,
+      width * 0.17,
+    ];
+
+    for (int i = 0; i < offsets.length; i++) {
+      final Path circle = Path()
+        ..addOval(
+          Rect.fromCircle(
+            center: center + offsets[i],
+            radius: radii[i],
           ),
-          radius: cloudWidth * 0.19,
-        ),
+        );
+
+      cloud = Path.combine(
+        PathOperation.union,
+        cloud,
+        circle,
       );
+    }
 
-    final Path middleCircle = Path()
-      ..addOval(
-        Rect.fromCircle(
-          center: Offset(
-            x,
-            y - cloudWidth * 0.16,
-          ),
-          radius: cloudWidth * 0.23,
-        ),
-      );
-
-    final Path rightCircle = Path()
-      ..addOval(
-        Rect.fromCircle(
-          center: Offset(
-            x + cloudWidth * 0.24,
-            y - cloudWidth * 0.06,
-          ),
-          radius: cloudWidth * 0.16,
-        ),
-      );
-
-    cloud = Path.combine(PathOperation.union, cloud, leftCircle);
-    cloud = Path.combine(PathOperation.union, cloud, middleCircle);
-    cloud = Path.combine(PathOperation.union, cloud, rightCircle);
-
-    // Sombra suave debajo de la nube.
+    // Sombra delicada bajo la nube.
     final Paint shadowPaint = Paint()
-      ..color = const Color(0x11000000)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+      ..color = const Color(0x167654A5)
+      ..maskFilter = const MaskFilter.blur(
+        BlurStyle.normal,
+        5,
+      );
 
     canvas.save();
     canvas.translate(0, 4);
@@ -518,40 +492,43 @@ class _ToddlerBackgroundPainter extends CustomPainter {
     Offset center,
     double radius,
     Color color,
-    double opacity,
   ) {
-    final Paint paint = Paint()
-      ..color = color.withAlpha((opacity * 255).round())
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true;
+    final Path star = Path();
 
-    final Path path = Path();
-    const int points = 5;
-
-    for (int i = 0; i < points * 2; i++) {
-      final bool isOuter = i.isEven;
-      final double r = isOuter ? radius : radius * 0.45;
+    for (int i = 0; i < 10; i++) {
       final double angle =
-          (-90 + i * 180 / points) * 3.1415926535 / 180.0;
+          -math.pi / 2 + i * math.pi / 5;
 
-      final double x = center.dx + r * _cos(angle);
-      final double y = center.dy + r * _sin(angle);
+      final double distance =
+          i.isEven ? radius : radius * 0.45;
+
+      final double x =
+          center.dx + distance * math.cos(angle);
+
+      final double y =
+          center.dy + distance * math.sin(angle);
 
       if (i == 0) {
-        path.moveTo(x, y);
+        star.moveTo(x, y);
       } else {
-        path.lineTo(x, y);
+        star.lineTo(x, y);
       }
     }
 
-    path.close();
+    star.close();
 
-    final Paint glowPaint = Paint()
-      ..color = color.withAlpha((opacity * 90).round())
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
+    final Paint fillPaint = Paint()
+      ..color = color
+      ..isAntiAlias = true;
 
-    canvas.drawPath(path, glowPaint);
-    canvas.drawPath(path, paint);
+    final Paint borderPaint = Paint()
+      ..color = Colors.white
+      ..strokeWidth = 1.2
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+
+    canvas.drawPath(star, fillPaint);
+    canvas.drawPath(star, borderPaint);
   }
 
   // ==========================================================
@@ -562,39 +539,26 @@ class _ToddlerBackgroundPainter extends CustomPainter {
     Canvas canvas,
     Offset center,
     double radius,
-    Color color,
   ) {
-    final Paint paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true;
+    final Paint fillPaint = Paint()
+      ..color = const Color(0x44FFFFFF);
 
-    final Paint highlightPaint = Paint()
+    final Paint borderPaint = Paint()
       ..color = const Color(0xAAFFFFFF)
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true;
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
 
-    canvas.drawCircle(center, radius, paint);
+    final Paint shinePaint = Paint()
+      ..color = const Color(0xCCFFFFFF);
+
+    canvas.drawCircle(center, radius, fillPaint);
+    canvas.drawCircle(center, radius, borderPaint);
 
     canvas.drawCircle(
-      Offset(center.dx - radius * 0.30, center.dy - radius * 0.30),
-      radius * 0.28,
-      highlightPaint,
+      center + Offset(-radius * 0.3, -radius * 0.3),
+      radius * 0.25,
+      shinePaint,
     );
-  }
-
-  void _drawConfettiDot(
-    Canvas canvas,
-    Offset center,
-    Color color,
-    double radius,
-  ) {
-    final Paint paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true;
-
-    canvas.drawCircle(center, radius, paint);
   }
 
   // ==========================================================
@@ -603,160 +567,197 @@ class _ToddlerBackgroundPainter extends CustomPainter {
 
   void _drawHill(
     Canvas canvas,
-    Size size, {
-    required double baseYFactor,
-    required double heightFactor,
-    required Color color,
-  }) {
-    final double width = size.width;
-    final double baseY = size.height * baseYFactor;
-    final double hillHeight = size.height * heightFactor;
+    Size size,
+    double heightFactor,
+    Color color,
+  ) {
+    final double w = size.width;
+    final double h = size.height;
+    final double y = h * heightFactor;
 
-    final Path path = Path()
-      ..moveTo(0, size.height)
-      ..lineTo(0, baseY)
+    final Path hill = Path()
+      ..moveTo(0, h)
+      ..lineTo(0, y)
       ..quadraticBezierTo(
-        width * 0.15,
-        baseY - hillHeight,
-        width * 0.35,
-        baseY - hillHeight * 0.30,
+        w * 0.24,
+        y - h * 0.11,
+        w * 0.50,
+        y,
       )
       ..quadraticBezierTo(
-        width * 0.55,
-        baseY + hillHeight * 0.20,
-        width * 0.75,
-        baseY - hillHeight * 0.55,
+        w * 0.77,
+        y + h * 0.07,
+        w,
+        y - h * 0.04,
       )
-      ..quadraticBezierTo(
-        width * 0.90,
-        baseY - hillHeight,
-        width,
-        baseY - hillHeight * 0.15,
-      )
-      ..lineTo(width, size.height)
+      ..lineTo(w, h)
       ..close();
 
-    final Paint paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true;
+    final Paint paint = Paint()..color = color;
 
-    canvas.drawPath(path, paint);
+    canvas.drawPath(hill, paint);
   }
 
   // ==========================================================
-  // PEQUEÑAS AYUDAS MATEMÁTICAS
+  // FLORES
   // ==========================================================
 
-  double _sin(double value) {
-    return mathSin(value);
+  void _drawFlower(
+    Canvas canvas,
+    Offset center,
+    double radius,
+    Color color,
+  ) {
+    final Paint stemPaint = Paint()
+      ..color = const Color(0xFF4AA66A)
+      ..strokeWidth = radius * 0.26
+      ..strokeCap = StrokeCap.round;
+
+    canvas.drawLine(
+      center,
+      center + Offset(0, radius * 2.1),
+      stemPaint,
+    );
+
+    final Paint leafPaint = Paint()
+      ..color = const Color(0xFF68C984);
+
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: center + Offset(
+          radius * 0.5,
+          radius * 1.5,
+        ),
+        width: radius,
+        height: radius * 0.5,
+      ),
+      leafPaint,
+    );
+
+    final Paint petalPaint = Paint()
+      ..color = color;
+
+    // Cinco pétalos alrededor del centro.
+    for (int i = 0; i < 5; i++) {
+      final double angle =
+          i * 2 * math.pi / 5 - math.pi / 2;
+
+      final Offset petalCenter = center + Offset(
+        radius * 0.72 * math.cos(angle),
+        radius * 0.72 * math.sin(angle),
+      );
+
+      canvas.drawCircle(
+        petalCenter,
+        radius * 0.53,
+        petalPaint,
+      );
+    }
+
+    final Paint flowerCenter = Paint()
+      ..color = const Color(0xFFFFF19A);
+
+    canvas.drawCircle(
+      center,
+      radius * 0.43,
+      flowerCenter,
+    );
   }
 
-  double _cos(double value) {
-    return mathCos(value);
+  // ==========================================================
+  // MARIPOSAS
+  // ==========================================================
+
+  void _drawButterfly(
+    Canvas canvas,
+    Offset center,
+    double scale,
+    Color color,
+    double rotation,
+  ) {
+    canvas.save();
+
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(rotation);
+    canvas.scale(scale);
+
+    final Paint upperWing = Paint()
+      ..color = color;
+
+    final Paint lowerWing = Paint()
+      ..color = const Color(0xFFFFD8A0);
+
+    final Paint bodyPaint = Paint()
+      ..color = const Color(0xFF655079);
+
+    final Paint decorationPaint = Paint()
+      ..color = const Color(0xAAFFFFFF);
+
+    for (final int side in <int>[-1, 1]) {
+      // Alas superiores.
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(side * 10.0, -7),
+          width: 20,
+          height: 29,
+        ),
+        upperWing,
+      );
+
+      // Alas inferiores.
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(side * 8.0, 9),
+          width: 16,
+          height: 19,
+        ),
+        lowerWing,
+      );
+
+      // Pequeños reflejos de las alas.
+      canvas.drawCircle(
+        Offset(side * 12.0, -9),
+        3,
+        decorationPaint,
+      );
+    }
+
+    // Cuerpo de la mariposa.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset.zero,
+        width: 6,
+        height: 24,
+      ),
+      bodyPaint,
+    );
+
+    // Antenas.
+    final Paint antennaPaint = Paint()
+      ..color = const Color(0xFF655079)
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round;
+
+    canvas.drawLine(
+      const Offset(-1, -10),
+      const Offset(-6, -17),
+      antennaPaint,
+    );
+
+    canvas.drawLine(
+      const Offset(1, -10),
+      const Offset(6, -17),
+      antennaPaint,
+    );
+
+    canvas.restore();
   }
 
+  // El fondo es estático para ahorrar batería.
   @override
-  bool shouldRepaint(covariant _ToddlerBackgroundPainter oldDelegate) {
+  bool shouldRepaint(
+    covariant _ToddlerBackgroundPainter oldDelegate,
+  ) {
     return false;
-  }
-}
-
-/// Funciones matemáticas simples.
-///
-/// Las separamos para mantener el código claro.
-/// No usamos dart:math completo porque aquí solo
-/// necesitamos seno y coseno.
-double mathSin(double value) {
-  return _MathProxy.sin(value);
-}
-
-double mathCos(double value) {
-  return _MathProxy.cos(value);
-}
-
-class _MathProxy {
-  const _MathProxy._();
-
-  static double sin(double value) {
-    return _trig(value, true);
-  }
-
-  static double cos(double value) {
-    return _trig(value, false);
-  }
-
-  static double _trig(double value, bool useSin) {
-    // Implementación sencilla reutilizando
-    // la librería estándar de Flutter.
-    //
-    // ignore: avoid_redundant_argument_values
-    final double normalized = value;
-    return useSin
-        ? _NativeTrig.sin(normalized)
-        : _NativeTrig.cos(normalized);
-  }
-}
-
-class _NativeTrig {
-  const _NativeTrig._();
-
-  static double sin(double value) {
-    return _sinInternal(value);
-  }
-
-  static double cos(double value) {
-    return _cosInternal(value);
-  }
-}
-
-// Estas funciones permiten usar las trigonométricas
-// sin exponer directamente código innecesario en el pintor.
-double _sinInternal(double value) {
-  return _Trigonometry.sin(value);
-}
-
-double _cosInternal(double value) {
-  return _Trigonometry.cos(value);
-}
-
-class _Trigonometry {
-  const _Trigonometry._();
-
-  static double sin(double value) {
-    return _Math.sin(value);
-  }
-
-  static double cos(double value) {
-    return _Math.cos(value);
-  }
-}
-
-class _Math {
-  const _Math._();
-
-  static double sin(double value) {
-    return _dartMathSin(value);
-  }
-
-  static double cos(double value) {
-    return _dartMathCos(value);
-  }
-}
-
-// En Flutter/Dart real, estas funciones quedan resueltas
-// por la importación del SDK.
-double _dartMathSin(double value) => _DartMathHolder.sin(value);
-double _dartMathCos(double value) => _DartMathHolder.cos(value);
-
-class _DartMathHolder {
-  const _DartMathHolder._();
-
-  static double sin(double value) {
-    return _sin(value);
-  }
-
-  static double cos(double value) {
-    return _cos(value);
   }
 }
