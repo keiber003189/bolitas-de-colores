@@ -264,7 +264,9 @@ class GameLogic extends ChangeNotifier {
     int row,
     int steps,
   ) {
-    final int size = GameConfig.columns;
+    // El número de columnas es una constante.
+    // Se utiliza const para cumplir las reglas del analizador.
+    const int size = GameConfig.columns;
 
     // Convertimos el desplazamiento a un valor válido
     // entre cero y cuatro.
