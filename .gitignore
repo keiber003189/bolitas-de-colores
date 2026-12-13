@@ -1,0 +1,47 @@
+# Archivos temporales del sistema.
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+Thumbs.db
+
+# Configuración de editores.
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Archivos temporales de Dart y Flutter.
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.pub-cache/
+build/
+coverage/
+.flutter_build/
+
+# Archivos generados durante la compilación Android.
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/captures/
+
+# Plataformas que no utilizaremos.
+ios/
+macos/
+windows/
+linux/
+web/
+
+# Archivos privados y certificados.
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
