@@ -1,0 +1,53 @@
+# Nombre del proceso de pruebas.
+name: Pruebas de Bolitas de Colores
+
+# Permite ejecutar las pruebas manualmente
+# y automaticamente al guardar cambios en main.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+# Permisos minimos necesarios.
+permissions:
+  contents: read
+
+jobs:
+  test-game:
+    name: Verificar motor del juego
+
+    # Computadora virtual proporcionada por GitHub.
+    runs-on: ubuntu-24.04
+
+    # Limite de seguridad para evitar ejecuciones excesivas.
+    timeout-minutes: 20
+
+    steps:
+      # Descarga nuestro proyecto en la computadora virtual.
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      # Instala Flutter sin utilizar nuestra computadora.
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.0'
+          channel: stable
+          cache: true
+
+      # Comprueba la version instalada.
+      - name: Verificar version de Flutter
+        run: flutter --version
+
+      # Instala las dependencias del pubspec.yaml.
+      - name: Instalar dependencias
+        run: flutter pub get
+
+      # Analiza el codigo en busca de errores.
+      - name: Analizar codigo Dart
+        run: flutter analyze --no-pub
+
+      # Ejecuta todas las pruebas del motor.
+      - name: Ejecutar pruebas del juego
+        run: flutter test test/game_logic_test.dart --reporter expanded --no-pub
