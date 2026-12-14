@@ -1,12 +1,11 @@
 import 'dart:math';
 
+import 'package:bolitas_de_colores/logic/match3_logic.dart';
+import 'package:bolitas_de_colores/models/board_cell.dart';
+import 'package:bolitas_de_colores/models/match_group.dart';
+import 'package:bolitas_de_colores/models/special_ball_type.dart';
+import 'package:bolitas_de_colores/models/swap_result.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../lib/logic/match3_logic.dart';
-import '../lib/models/board_cell.dart';
-import '../lib/models/match_group.dart';
-import '../lib/models/special_ball_type.dart';
-import '../lib/models/swap_result.dart';
 
 // ============================================================
 // HERRAMIENTAS PARA LAS PRUEBAS
@@ -22,7 +21,6 @@ CellPosition position(int row, int column) {
 
 /// Crea un tablero controlado sin combinaciones iniciales.
 ///
-/// La primera fila contiene una jugada conocida.
 /// Intercambiar las posiciones (0, 2) y (1, 2)
 /// genera tres bolitas rojas consecutivas.
 List<List<BoardCell>> createTestBoard() {
@@ -55,8 +53,8 @@ List<List<BoardCell>> createTestBoard() {
   );
 }
 
-/// Crea un motor y garantiza que sus recursos
-/// se liberen al terminar cada prueba.
+/// Crea un motor y libera sus recursos
+/// al terminar cada prueba.
 Match3Logic createGame({
   int seed = 42,
   int? targetScore,
@@ -93,7 +91,6 @@ void expectFullBoard(Match3Logic game) {
     for (final BoardCell? ball in row) {
       expect(ball, isNotNull);
 
-      // Ninguna bolita puede compartir identidad.
       expect(ids.add(ball!.id), isTrue);
     }
   }
@@ -123,9 +120,7 @@ SwapResult playHint(Match3Logic game) {
   );
 }
 
-/// Crea un tablero con un poder especial concreto.
-///
-/// Asi podemos comprobar cada poder por separado.
+/// Crea un tablero con un poder especial.
 List<List<BoardCell>> createPowerBoard(
   SpecialBallType type,
 ) {
@@ -137,8 +132,8 @@ List<List<BoardCell>> createPowerBoard(
   return board;
 }
 
-/// Comprueba que los datos de una jugada
-/// sean coherentes con sus explosiones.
+/// Comprueba que los resultados de una jugada
+/// sean coherentes con las explosiones y caidas.
 void expectValidResult(SwapResult result) {
   expect(result.isSuccess, isTrue);
   expect(result.cascades, isNotEmpty);
@@ -157,8 +152,7 @@ void expectValidResult(SwapResult result) {
       min(expectedChain, 5),
     );
 
-    // Cada bolita eliminada debe desaparecer
-    // una sola vez durante toda la jugada.
+    // Cada bolita debe eliminarse una sola vez.
     for (
       final RemovedBall removed
           in step.explosion.removedBalls
@@ -169,15 +163,13 @@ void expectValidResult(SwapResult result) {
       );
     }
 
-    // Las nuevas bolitas deben llenar
-    // todos los espacios eliminados.
+    // Las nuevas bolitas llenan los espacios vacios.
     expect(
       step.gravity.newBallCount,
       step.removedCount,
     );
 
-    // Las bolitas existentes solo pueden
-    // caer verticalmente hacia abajo.
+    // Las bolitas existentes caen verticalmente.
     for (
       final BallMovement movement
           in step.gravity.fallingBalls
@@ -192,19 +184,21 @@ void expectValidResult(SwapResult result) {
       expect(movement.isNewBall, isFalse);
     }
 
-    // Las nuevas bolitas aparecen desde
-    // posiciones superiores al tablero.
+    // Las nuevas bolitas llegan desde arriba.
     for (
       final BallMovement movement
           in step.gravity.newBalls
     ) {
       expect(movement.isNewBall, isTrue);
       expect(movement.from.row, lessThan(0));
-      expect(movement.to.row, greaterThanOrEqualTo(0));
+      expect(
+        movement.to.row,
+        greaterThanOrEqualTo(0),
+      );
       expect(movement.isFalling, isTrue);
     }
 
-    // Una transformacion conserva la identidad.
+    // Las transformaciones conservan la identidad.
     for (
       final BallTransformation transformation
           in step.explosion.transformations
@@ -214,7 +208,10 @@ void expectValidResult(SwapResult result) {
         transformation.after.id,
       );
 
-      expect(transformation.after.isSpecial, isTrue);
+      expect(
+        transformation.after.isSpecial,
+        isTrue,
+      );
     }
 
     expectedChain++;
@@ -343,8 +340,6 @@ void main() {
       expect(upgraded.color, ball.color);
       expect(upgraded.isSpecial, isTrue);
       expect(upgraded.isStar, isTrue);
-
-      // El objeto original permanece intacto.
       expect(ball.isNormal, isTrue);
     });
 
@@ -450,7 +445,7 @@ void main() {
       expectStableBoard(game);
     });
 
-    test('Se rechazan tableros de dimensiones incorrectas', () {
+    test('Se rechazan dimensiones incorrectas', () {
       expect(
         () => Match3Logic(
           initialBoard: <List<BoardCell>>[],
@@ -544,7 +539,6 @@ void main() {
 
       final List<List<BoardCell?>> before = game.board;
 
-      // Las dos primeras bolitas tienen el mismo color.
       final SwapResult result = game.swapBalls(
         position(0, 0),
         position(0, 1),
@@ -553,7 +547,6 @@ void main() {
       expect(result.status, SwapStatus.noMatch);
       expect(result.shouldReverseSwap, isTrue);
       expect(result.reverseMovements.length, 2);
-
       expect(game.board, equals(before));
       expect(game.moves, 0);
       expect(game.score, 0);
@@ -591,7 +584,7 @@ void main() {
   });
 
   // ==========================================================
-  // COMBINACIONES
+  // COMBINACIONES DE COLORES
   // ==========================================================
 
   group('Combinaciones de colores', () {
@@ -795,7 +788,7 @@ void main() {
   });
 
   // ==========================================================
-  // PODERES ESPECIALES
+  // ACTIVACION DE PODERES ESPECIALES
   // ==========================================================
 
   group('Activacion de poderes magicos', () {
@@ -1018,7 +1011,7 @@ void main() {
   });
 
   // ==========================================================
-  // GRAVEDAD
+  // CAIDA POR GRAVEDAD
   // ==========================================================
 
   group('Caida por gravedad', () {
@@ -1092,7 +1085,7 @@ void main() {
   });
 
   // ==========================================================
-  // PUNTUACION
+  // PUNTUACION Y COMBOS
   // ==========================================================
 
   group('Puntuaciones y combos', () {
@@ -1427,8 +1420,7 @@ void main() {
     test('100 partidas con 20 jugadas validas cada una', () {
       int totalMoves = 0;
 
-      // Ejecutamos dos mil jugadas utilizando
-      // diferentes generadores aleatorios.
+      // Ejecutamos dos mil jugadas con diferentes semillas.
       for (int seed = 0; seed < 100; seed++) {
         final Match3Logic game = Match3Logic(
           random: Random(seed),
